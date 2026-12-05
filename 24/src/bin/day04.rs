@@ -1,16 +1,7 @@
-use aoc_2024::matrixwalkerer::{Direction, MatrixWalker, ALL_DIRECTIONS};
-
-static TEST_INPUT: &[u8] = br#"MMMSXXMASM
-MSAMXMSMSA
-AMXSXMAAMM
-MSAMASMSMX
-XMASAMXAMM
-XXAMMXXAMA
-SMSMSASXSS
-SAXAMASAAA
-MAMMMXMMMM
-MXMXAXMASX"#;
-static INPUT: &[u8] = include_bytes!("../inputs/day04");
+use aoc_shared::{
+    matrixwalkerer::{Direction, MatrixWalker, ALL_DIRECTIONS},
+    read_input_bytes,
+};
 
 fn find_word(matrix: &[&[u8]], word: &[u8], (i, j): (usize, usize)) -> usize {
     let mut sum = 0;
@@ -101,7 +92,8 @@ fn find_x(matrix: &[&[u8]], cross_word: &[u8], (i, j): (usize, usize)) -> bool {
 }
 // https://adventofcode.com/2024/day/4
 fn main() {
-    let matrix: Vec<_> = if INPUT.len() == 0 { TEST_INPUT } else { INPUT }
+    let input = read_input_bytes();
+    let matrix: Vec<_> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)
         .collect();

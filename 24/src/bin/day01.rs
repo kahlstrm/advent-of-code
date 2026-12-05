@@ -1,16 +1,9 @@
-static TEST_INPUT: &str = r#"
-3   4
-4   3
-2   5
-1   3
-3   9
-3   3
-"#;
-static INPUT: &str = include_str!("../inputs/day01");
+use aoc_shared::read_input;
 
 // https://adventofcode.com/2024/day/1
 fn main() {
-    let (mut left, mut right): (Vec<_>, Vec<_>) = if INPUT.len() == 0 { TEST_INPUT } else { INPUT }
+    let input = read_input();
+    let (mut left, mut right): (Vec<_>, Vec<_>) = input
         .lines()
         .filter_map(|l| match l.trim() {
             "" => None,

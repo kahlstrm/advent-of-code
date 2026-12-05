@@ -1,7 +1,5 @@
+use aoc_shared::read_input_bytes;
 use std::{fmt::Display, iter, mem::swap};
-const USE_TEST_INPUT: bool = false;
-static TEST_INPUT: &[u8] = br#"2333133121414131402"#;
-static INPUT: &[u8] = include_bytes!("../inputs/day09");
 
 #[derive(Debug)]
 enum BlockEntry {
@@ -177,10 +175,10 @@ fn fill_whole_blocks(line: &[u8], debug: bool) -> u64 {
 }
 // https://adventofcode.com/2024/day/9
 fn main() {
-    let debug = USE_TEST_INPUT || INPUT.len() == 0;
-    let line = if debug { TEST_INPUT } else { INPUT }.trim_ascii();
-    let res1 = fill_aggressive(line, debug);
+    let input = read_input_bytes();
+    let line = input.trim_ascii();
+    let res1 = fill_aggressive(line, false);
     println!("{}", res1);
-    let res2 = fill_whole_blocks(line, debug);
+    let res2 = fill_whole_blocks(line, false);
     println!("{}", res2);
 }

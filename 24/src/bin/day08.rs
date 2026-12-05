@@ -1,19 +1,8 @@
+use aoc_shared::read_input_bytes;
 use std::{
     collections::{HashMap, HashSet},
-    isize, iter,
+    iter,
 };
-
-static TEST_INPUT: &[u8] = br#"T....#....
-...T......
-.T....#...
-.........#
-..#.......
-..........
-...#......
-..........
-....#.....
-.........."#;
-static INPUT: &[u8] = include_bytes!("../inputs/day08");
 #[derive(PartialEq, Eq, Hash, Debug, Clone, Copy)]
 struct Pos(isize, isize);
 fn create_anti_node_iters<'a>(
@@ -48,7 +37,8 @@ fn create_anti_node_iters<'a>(
 }
 // https://adventofcode.com/2023/day/8
 fn main() {
-    let lines: Vec<_> = if INPUT.len() == 0 { TEST_INPUT } else { INPUT }
+    let input = read_input_bytes();
+    let lines: Vec<_> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)
         .collect();

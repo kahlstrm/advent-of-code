@@ -1,18 +1,8 @@
-use aoc_2024::matrixwalkerer::Direction;
-use aoc_2024::matrixwalkerer::MatrixWalker;
-use std::{num::NonZero, sync::Arc, thread::JoinHandle};
-
-static TEST_INPUT: &[u8] = br#"....#.....
-.........#
-..........
-..#.......
-.......#..
-..........
-.#..^.....
-........#.
-#.........
-......#..."#;
-static INPUT: &[u8] = include_bytes!("../inputs/day06");
+use aoc_shared::{
+    matrixwalkerer::{Direction, MatrixWalker},
+    read_input_bytes,
+};
+use std::num::NonZero;
 fn traverse_matrix(
     matrix: &[&[u8]],
     start_pos: (usize, usize),
@@ -67,21 +57,21 @@ fn traverse_matrix(
 }
 // https://adventofcode.com/2024/day/6
 fn main() {
-    let matrix: Arc<[&[u8]]> = if INPUT.len() == 0 { TEST_INPUT } else { INPUT }
+    let input = read_input_bytes();
+    let matrix: Vec<&[u8]> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)
         .collect();
 
-    let start_pos: Arc<(usize, usize)> = matrix
+    let start_pos: (usize, usize) = matrix
         .iter()
         .position(|arr| arr.iter().find(|c| **c == b'^').is_some())
         .map(|j| (matrix[j].iter().position(|c| *c == b'^').unwrap(), j))
-        .unwrap()
-        .into();
+        .unwrap();
     let mut visited: Vec<Vec<Option<Direction>>> = (0..matrix.len())
         .map(|j| vec![None; matrix[j].len()])
         .collect();
-    traverse_matrix(&matrix, *start_pos, &mut visited, None);
+    traverse_matrix(&matrix, start_pos, &mut visited, None);
     let visited_positions: Vec<(usize, usize)> = visited
         .iter()
         .enumerate()
@@ -97,30 +87,29 @@ fn main() {
     let visited_count = visited_positions.len();
     println!("{}", visited_count);
     let cpu_count = std::thread::available_parallelism().unwrap_or(NonZero::new(1).unwrap());
-    let looped_count = visited_positions
-        .chunks(visited_count / cpu_count)
-        .map(|c| c.to_owned())
-        .into_iter()
-        .map(|arr| {
-            let matrix = matrix.clone();
-            let start_pos = start_pos.clone();
-            std::thread::spawn(move || {
-                let mut visited: Vec<Vec<Option<Direction>>> = (0..matrix.len())
-                    .map(|j| vec![None; matrix[j].len()])
-                    .collect();
-                arr.iter()
-                    .filter(|(i, j)| {
-                        let cur = matrix[*j][*i];
-                        if cur != b'.' {
-                            return false;
-                        }
-                        return traverse_matrix(&matrix, *start_pos, &mut visited, (*i, *j).into());
-                    })
-                    .count()
+    let chunk_size = (visited_count / cpu_count).max(1);
+    let looped_count: usize = std::thread::scope(|s| {
+        let handles: Vec<_> = visited_positions
+            .chunks(chunk_size)
+            .map(|arr| {
+                let matrix = &matrix;
+                s.spawn(move || {
+                    let mut visited: Vec<Vec<Option<Direction>>> = (0..matrix.len())
+                        .map(|j| vec![None; matrix[j].len()])
+                        .collect();
+                    arr.iter()
+                        .filter(|(i, j)| {
+                            let cur = matrix[*j][*i];
+                            if cur != b'.' {
+                                return false;
+                            }
+                            traverse_matrix(matrix, start_pos, &mut visited, (*i, *j).into())
+                        })
+                        .count()
+                })
             })
-        })
-        .collect::<Vec<JoinHandle<usize>>>()
-        .into_iter()
-        .fold(0, |acc, handle| acc + handle.join().unwrap());
+            .collect();
+        handles.into_iter().map(|h| h.join().unwrap()).sum()
+    });
     println!("{looped_count}");
 }

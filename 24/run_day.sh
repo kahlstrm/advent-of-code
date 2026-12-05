@@ -1,14 +1,19 @@
-#!/bin/bash
-set -eo pipefail
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/common.sh"
 
-BIN_NAME=$(date +"%d")
-RELEASE_FLAG=""
-for arg in "$@"
-do
-  if [ $arg == "-r" ];then
-    RELEASE_FLAG="-r"
-  else
-    BIN_NAME=$(printf "%02d" $arg)
-  fi
+days=()
+flags=()
+for arg in "$@"; do
+    if [[ $arg == -r ]]; then
+        flags=(--release)
+    else
+        days+=("$arg")
+    fi
 done
-cargo r $RELEASE_FLAG --bin day$BIN_NAME
+if (( ${#days[@]} > 1 )); then
+    echo "Usage: $0 [DAY] [-r]" >&2
+    exit 1
+fi
+bin=$(day_bin "${days[@]}")
+cargo run "${flags[@]}" --bin "$bin"
