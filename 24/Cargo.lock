@@ -5,3 +5,10 @@ version = 4
 [[package]]
 name = "aoc-2024"
 version = "0.1.0"
+dependencies = [
+ "aoc-shared",
+]
+
+[[package]]
+name = "aoc-shared"
+version = "0.1.0"

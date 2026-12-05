@@ -1,10 +1,6 @@
-use std::{collections::HashMap, mem::swap, usize};
+use std::{collections::HashMap, mem::swap};
 
-use aoc_2024::{count_digits, split_number};
-
-const USE_TEST_INPUT: bool = false;
-static TEST_INPUT: &str = r#"125 17"#;
-static INPUT: &str = include_str!("../inputs/day11");
+use aoc_shared::{count_digits, read_input, split_number};
 
 // ~8ms for 75 blinks
 fn blink_iterative(line: &[usize], count: usize) -> usize {
@@ -39,11 +35,11 @@ fn blink_iterative(line: &[usize], count: usize) -> usize {
 }
 // https://adventofcode.com/2024/day/11
 fn main() {
-    let debug = USE_TEST_INPUT || INPUT.len() == 0;
-    let line: Vec<_> = if debug { TEST_INPUT } else { INPUT }
+    let input = read_input();
+    let line: Vec<_> = input
         .trim()
         .split(' ')
-        .map(|x| (x.parse::<usize>().unwrap()))
+        .map(|x| x.parse::<usize>().unwrap())
         .collect();
     let res1 = blink_iterative(&line, 25);
     let res2 = blink_iterative(&line, 75);

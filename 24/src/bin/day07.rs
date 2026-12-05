@@ -1,16 +1,4 @@
-use aoc_2024::count_digits;
-
-static TEST_INPUT: &str = r#"190: 10 19
-3267: 81 40 27
-83: 17 5
-156: 15 6
-7290: 6 8 6 15
-161011: 16 10 13
-192: 17 8 14
-21037: 9 7 18 13
-292: 11 6 16 20"#;
-
-static INPUT: &str = include_str!("../inputs/day07");
+use aoc_shared::{count_digits, read_input};
 fn is_correct<const WITH_CONCAT: bool>(line: &(usize, Vec<usize>)) -> bool {
     //println!("{total}: for vec {:?},i is {}, cur is {}", numbers, acc, i);
     fn _is_correct<const WITH_CONCAT: bool>(
@@ -35,7 +23,8 @@ fn is_correct<const WITH_CONCAT: bool>(line: &(usize, Vec<usize>)) -> bool {
 }
 // https://adventofcode.com/2024/day/7
 fn main() {
-    let lines = if INPUT.len() == 0 { TEST_INPUT } else { INPUT }
+    let input = read_input();
+    let lines = input
         .lines()
         .filter_map(|l| match l.trim() {
             "" => None,

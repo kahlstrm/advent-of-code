@@ -1,10 +1,5 @@
-test_input = """two1nine
-eightwothree
-abcone2threexyz
-xtwone3four
-4nineeightseven2
-zoneight234
-7pqrstsixteen"""
+from aoc_input import read_input
+
 total = 0
 digits = {
     "one": 1,
@@ -25,8 +20,8 @@ def get_num(num):
             return digits[d]
 
 
-lines = open("input.txt").read().splitlines()
-for line in lines if len(lines) != 0 else test_input.splitlines():
+lines = read_input(__file__).splitlines()
+for line in lines:
     line = line.strip()
     if len(line) == 0:
         continue

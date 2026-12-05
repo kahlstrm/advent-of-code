@@ -1,14 +1,4 @@
-test_input = """O....#....
-O.OO#....#
-.....##...
-OO.#O....O
-.O.....O#.
-O.#..O.#.#
-..O..#O..O
-.......O..
-#....###..
-#OO..#...."""
-
+from aoc_input import read_input
 
 def swap(j1, i1, j2, i2, arr):
     tmp = arr[j1][i1]
@@ -87,51 +77,45 @@ def tilt(direction, arr, moving_rocks):
                 break
 
 
-with open("input.txt") as f:
-    lines = f.read().splitlines()
-    if len(lines) == 0:
-        print("using test_input")
-        lines = test_input.splitlines()
-    else:
-        print("using input.txt")
-    lines = [list(line) for line in lines]
-    moving_rocks = []
-    for j in range(len(lines)):
-        for i in range(len(lines[0])):
-            if lines[j][i] == "O":
-                moving_rocks.append((j, i))
+lines = read_input(__file__).splitlines()
+lines = [list(line) for line in lines]
+moving_rocks = []
+for j in range(len(lines)):
+    for i in range(len(lines[0])):
+        if lines[j][i] == "O":
+            moving_rocks.append((j, i))
+tilt("N", lines, moving_rocks)
+load = 0
+for i, line in enumerate(lines):
+    for c in line:
+        if c == "O":
+            load += len(lines) - i
+print(load)
+tilt("W", lines, moving_rocks)
+tilt("S", lines, moving_rocks)
+tilt("E", lines, moving_rocks)
+moving_rocks.sort()
+cycles = 1
+prev_poses = {}
+while cycles < 1000000000:
+    prev_poses[moving_rocks.__str__()] = cycles
     tilt("N", lines, moving_rocks)
-    load = 0
-    for i, line in enumerate(lines):
-        for c in line:
-            if c == "O":
-                load += len(lines) - i
-    print(load)
     tilt("W", lines, moving_rocks)
     tilt("S", lines, moving_rocks)
     tilt("E", lines, moving_rocks)
+    cycles += 1
     moving_rocks.sort()
-    cycles = 1
-    prev_poses = {}
-    while cycles < 1000000000:
-        prev_poses[moving_rocks.__str__()] = cycles
-        tilt("N", lines, moving_rocks)
-        tilt("W", lines, moving_rocks)
-        tilt("S", lines, moving_rocks)
-        tilt("E", lines, moving_rocks)
-        cycles += 1
-        moving_rocks.sort()
-        moving_rosk = moving_rocks.__str__()
-        if moving_rosk in prev_poses:
-            i = prev_poses[moving_rosk]
-            cycle_length = cycles - i
-            cycles_left = 1000000000 - cycles
-            if cycle_length <= cycles_left:
-                print(i, cycle_length)
-                cycles += cycle_length * (cycles_left // cycle_length)
-    load = 0
-    for i, line in enumerate(lines):
-        for c in line:
-            if c == "O":
-                load += len(lines) - i
-    print(load)
+    moving_rosk = moving_rocks.__str__()
+    if moving_rosk in prev_poses:
+        i = prev_poses[moving_rosk]
+        cycle_length = cycles - i
+        cycles_left = 1000000000 - cycles
+        if cycle_length <= cycles_left:
+            print(i, cycle_length)
+            cycles += cycle_length * (cycles_left // cycle_length)
+load = 0
+for i, line in enumerate(lines):
+    for c in line:
+        if c == "O":
+            load += len(lines) - i
+print(load)

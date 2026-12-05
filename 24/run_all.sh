@@ -1,8 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
+source "$(dirname -- "$0")/common.sh"
 
-ls src/bin | while read LINE; do
-bin_name=${LINE%.rs}
-echo running $bin_name
-cargo r -q -r --bin $bin_name
+for file in src/bin/day*.rs; do
+    bin_name=$(basename "$file" .rs)
+    echo "running $bin_name"
+    cargo run -q --release --bin "$bin_name"
 done

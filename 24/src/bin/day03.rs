@@ -1,6 +1,5 @@
-static TEST_INPUT: &str =
-    r#"xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))"#;
-static INPUT: &str = include_str!("../inputs/day03");
+use aoc_shared::read_input;
+
 const MUL_START: &str = "mul(";
 const DO_INSTR: &str = "do()";
 const DONT_INSTR: &str = "don't()";
@@ -50,7 +49,8 @@ fn parse_mul_instruction(line: &str) -> Option<(i32, usize)> {
 }
 // https://adventofcode.com/2024/day/3
 fn main() {
-    let mut line = if INPUT.len() == 0 { TEST_INPUT } else { INPUT };
+    let input = read_input();
+    let mut line = input.as_str();
     let mut acc = 0;
     let mut acc2 = 0;
     let mut enabled = true;

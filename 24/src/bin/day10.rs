@@ -1,17 +1,10 @@
 use std::collections::HashSet;
 
-use aoc_2024::matrixwalkerer::{Direction, MatrixWalker};
-
-const USE_TEST_INPUT: bool = false;
-static TEST_INPUT: &[u8] = br#"89010123
-78121874
-87430965
-96549874
-45678903
-32019012
-01329801
-10456732"#;
-static INPUT: &[u8] = include_bytes!("../inputs/day10");
+use aoc_shared::{
+    matrixwalkerer::{Direction, MatrixWalker},
+    read_input_bytes,
+};
+#[allow(dead_code)]
 fn debug_print(matrix: &[&[u8]]) {
     for line in matrix {
         for c in *line {
@@ -22,8 +15,8 @@ fn debug_print(matrix: &[&[u8]]) {
 }
 // https://adventofcode.com/2024/day/10
 fn main() {
-    let debug = USE_TEST_INPUT || INPUT.len() == 0;
-    let matrix: Vec<_> = if debug { TEST_INPUT } else { INPUT }
+    let input = read_input_bytes();
+    let matrix: Vec<_> = input
         .trim_ascii()
         .split(|c| *c == b'\n')
         .filter_map(|l| match l.trim_ascii() {
@@ -31,9 +24,6 @@ fn main() {
             other => other.into(),
         })
         .collect();
-    if debug {
-        debug_print(&matrix);
-    }
     let positions = matrix.iter().enumerate().flat_map(|(j, line)| {
         line.iter()
             .enumerate()
