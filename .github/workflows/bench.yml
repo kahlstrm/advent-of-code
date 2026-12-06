@@ -8,6 +8,12 @@ on:
       - "shared/**"
       - "justfile"
       - ".github/workflows/bench.yml"
+  pull_request:
+    paths:
+      - "[0-9][0-9]/**"
+      - "shared/**"
+      - "justfile"
+      - ".github/workflows/bench.yml"
   workflow_dispatch:
     inputs:
       year:
@@ -19,7 +25,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: benchmarks
+  group: benchmarks-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -125,6 +131,7 @@ jobs:
           done
 
       - name: Commit updated README.md
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           if git diff --quiet README.md; then
