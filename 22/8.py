@@ -1,5 +1,6 @@
-with open("8.txt") as file:
-    input = file.read().splitlines()
+from aoc_input import read_input
+
+input = read_input(__file__).splitlines()
 
 
 def is_visible(i: int, j: int):

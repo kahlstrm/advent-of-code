@@ -1,5 +1,6 @@
-with open("2.txt", "r") as input_file:
-    input = input_file.readlines()
+from aoc_input import read_input
+
+input = read_input(__file__).splitlines(keepends=True)
 
 points = {"X": 1, "Y": 2, "Z": 3}
 signs = {"A": "X", "B": "Y", "C": "Z"}

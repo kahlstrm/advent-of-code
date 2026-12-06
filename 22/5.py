@@ -1,5 +1,6 @@
-with open("5.txt", "r") as input_file:
-    input = input_file.read().split("\n\n")
+from aoc_input import read_input
+
+input = read_input(__file__).split("\n\n")
 formation = input[0].splitlines()
 count = int(formation[-1].rstrip().split(" ")[-1])
 formation = [

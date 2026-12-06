@@ -22,11 +22,9 @@ If `AOC_SESSION` is set in your environment or a gitignored `.env` file, `just n
 
 | Year | Day 1 solution | Day 1 input |
 | --- | --- | --- |
-| 2022 | `22/1.py` | `22/1.txt` |
+| 2022 | `22/1.py` | `22/1.txt` (or `22/1.example.txt` with `--example`) |
 | 2023 | `23/day1.py` | `23/day1.txt` (or `23/day1.example.txt` with `--example`) |
 | 2024 | `24/src/bin/day01.rs` | `24/src/inputs/day01` (or `24/src/inputs/day01.example` with `--example`) |
-
-For 2024, `./24/run_day.sh 1 -r` runs a single day in release mode, `./24/run_all.sh` runs all days in release mode, and `./24/bench_day.sh 1` / `./24/bench_all.sh results.md` benchmark with Hyperfine.
 
 ## Adding a new language
 
