@@ -26,16 +26,14 @@ jobs:
   bench:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: DeterminateSystems/nix-installer-action@main
-
-      - uses: DeterminateSystems/magic-nix-cache-action@main
+      - uses: DeterminateSystems/nix-installer-action@v23
 
       - name: Cache AoC inputs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             [0-9][0-9]/day*.txt
@@ -51,7 +49,7 @@ jobs:
             aoc-inputs-
 
       - name: Cache Cargo artifacts
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
