@@ -1,5 +1,6 @@
-with open("7.txt") as file:
-    input = file.read().splitlines()
+from aoc_input import read_input
+
+input = read_input(__file__).splitlines()
 dirs = []
 
 

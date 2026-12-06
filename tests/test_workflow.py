@@ -107,6 +107,10 @@ class WorkflowTest(unittest.TestCase):
             self.just("run", "24", "1", "--example").stdout.splitlines()[-1], "31"
         )
 
+    def test_legacy_2022_supports_example(self):
+        (self.repo / "22/1.example.txt").write_text("1\n2\n\n3")
+        self.assertEqual(self.just("run", "22", "1", "--example").stdout, "6\n")
+
     def test_init_new_year(self):
         # Unknown languages fail fast without creating a half-configured year.
         unknown = self.just("init", "26", "go", success=False)

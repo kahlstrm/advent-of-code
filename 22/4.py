@@ -1,5 +1,6 @@
-with open("4.txt", "r") as input_file:
-    input = input_file.read().splitlines()
+from aoc_input import read_input
+
+input = read_input(__file__).splitlines()
 
 
 input = [

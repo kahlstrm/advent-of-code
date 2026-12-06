@@ -1,5 +1,6 @@
-with open("1.txt", "r") as input_file:
-    input = input_file.read()
+from aoc_input import read_input
+
+input = read_input(__file__)
 
 input = input.split("\n\n")
 input = [sum([int(number) for number in elf.split("\n")]) for elf in input]

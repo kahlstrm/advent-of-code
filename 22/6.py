@@ -1,5 +1,6 @@
-with open("6.txt") as file:
-    input = file.read()
+from aoc_input import read_input
+
+input = read_input(__file__)
 
 
 def alldifferent(arr: list[str]):
