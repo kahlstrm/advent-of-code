@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 from itertools import permutations
 
@@ -6,7 +6,7 @@ total_1 = 0
 total_2 = 0
 expansion_size_1 = 2
 expansion_size_2 = 1000000
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 expanded_x = set(
     i
     for i in range(len(lines[0]))

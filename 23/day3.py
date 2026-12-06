@@ -1,8 +1,8 @@
-from aoc_input import read_input
+import sys
 
 parts = []
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 engine: list[str] = []
 for line in lines:
     if len(line) == 0:

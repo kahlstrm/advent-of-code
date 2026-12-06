@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-input = read_input(__file__)
+input = sys.stdin.read()
 
 input = input.split("\n\n")
 input = [sum([int(number) for number in elf.split("\n")]) for elf in input]

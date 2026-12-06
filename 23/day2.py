@@ -1,7 +1,7 @@
-from aoc_input import read_input
+import sys
 
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 for line in lines:
     max_reds = 0
     max_greens = 0

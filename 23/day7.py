@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 card_convert = {
     v[1]: f"{v[0]:02d}"
@@ -7,7 +7,7 @@ card_convert = {
     )
 }
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 size = len(lines)
 fives = []
 fours = []

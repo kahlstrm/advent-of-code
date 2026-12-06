@@ -1,4 +1,3 @@
 import '../shared/python/lang.just'
 
 src_fmt := "{d}.py"
-inp_fmt := "{d}.txt"

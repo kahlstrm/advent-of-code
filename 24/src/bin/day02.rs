@@ -1,4 +1,4 @@
-use aoc_shared::read_input;
+use std::io;
 use std::cmp::Ordering;
 
 fn is_safe(line: &[i32]) -> bool {
@@ -23,7 +23,7 @@ fn is_safe(line: &[i32]) -> bool {
 }
 // https://adventofcode.com/2024/day/2
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let lines: Vec<_> = input
         .lines()
         .filter_map(|l| match l.trim() {

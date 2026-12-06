@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 def is_ver_reflection(i, pattern):
     left_side = reversed(range(i))
@@ -29,7 +29,7 @@ def is_hor_reflection(j, pattern):
     return True
 
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 patterns = []
 cur = []
 for line in lines:

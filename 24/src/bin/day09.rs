@@ -1,4 +1,4 @@
-use aoc_shared::read_input_bytes;
+use std::io::{self, Read};
 use std::{fmt::Display, iter, mem::swap};
 
 #[derive(Debug)]
@@ -175,7 +175,8 @@ fn fill_whole_blocks(line: &[u8], debug: bool) -> u64 {
 }
 // https://adventofcode.com/2024/day/9
 fn main() {
-    let input = read_input_bytes();
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
     let line = input.trim_ascii();
     let res1 = fill_aggressive(line, false);
     println!("{}", res1);

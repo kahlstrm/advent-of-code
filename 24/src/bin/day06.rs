@@ -1,7 +1,5 @@
-use aoc_shared::{
-    matrixwalkerer::{Direction, MatrixWalker},
-    read_input_bytes,
-};
+use aoc_shared::matrixwalkerer::{Direction, MatrixWalker};
+use std::io::{self, Read};
 use std::num::NonZero;
 fn traverse_matrix(
     matrix: &[&[u8]],
@@ -57,7 +55,8 @@ fn traverse_matrix(
 }
 // https://adventofcode.com/2024/day/6
 fn main() {
-    let input = read_input_bytes();
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
     let matrix: Vec<&[u8]> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)

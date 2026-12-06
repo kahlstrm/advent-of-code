@@ -42,14 +42,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            [0-9][0-9]/day*.txt
-            ![0-9][0-9]/day*.example.txt
-            [0-9][0-9]/[0-9]*.txt
-            ![0-9][0-9]/[0-9]*.example.txt
             [0-9][0-9]/inputs/day*.txt
             ![0-9][0-9]/inputs/day*.example.txt
-            [0-9][0-9]/src/inputs/day*
-            ![0-9][0-9]/src/inputs/day*.example*
           key: aoc-inputs-${{ github.sha }}
           restore-keys: |
             aoc-inputs-
@@ -95,7 +89,7 @@ jobs:
           fi
           echo "list=$(echo "$years" | tr '\n' ' ' | xargs)" >> "$GITHUB_OUTPUT"
 
-      - name: Run benchmarks and update README.md
+      - name: Run benchmarks and update BENCHMARKS.md
         if: steps.years.outputs.list != ''
         env:
           AOC_SESSION: ${{ secrets.AOC_SESSION }}
@@ -113,33 +107,33 @@ jobs:
 
           year, out_path = sys.argv[1], sys.argv[2]
           table = Path(out_path).read_text().strip()
-          readme_path = Path("README.md")
-          readme = readme_path.read_text()
+          bench_path = Path("BENCHMARKS.md")
+          doc = bench_path.read_text()
 
           start = f"<!--BENCHMARK_START_{year}-->"
           end = f"<!--BENCHMARK_END_{year}-->"
-          block = f"{start}\n{table}\n{end}"
+          block = f"{start}\n\n{table}\n\n{end}"
 
           pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
-          if pattern.search(readme):
-              readme = pattern.sub(lambda _: block, readme, count=1)
+          if pattern.search(doc):
+              doc = pattern.sub(lambda _: block, doc, count=1)
           else:
-              readme = readme.rstrip() + f"\n\n## Benchmarks for 20{year}\n{block}\n"
+              doc = doc.rstrip() + f"\n\n## Benchmarks for 20{year}\n\n{block}\n"
 
-          readme_path.write_text(readme)
+          bench_path.write_text(doc)
           PY
           done
 
-      - name: Commit updated README.md
+      - name: Commit updated BENCHMARKS.md
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
-          if git diff --quiet README.md; then
-            echo "No README benchmark changes."
+          if git diff --quiet BENCHMARKS.md; then
+            echo "No benchmark changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "chore(bench): update README benchmarks [skip ci]"
+          git add BENCHMARKS.md
+          git commit -m "chore(bench): update benchmarks [skip ci]"
           git push

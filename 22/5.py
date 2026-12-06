@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-input = read_input(__file__).split("\n\n")
+input = sys.stdin.read().split("\n\n")
 formation = input[0].splitlines()
 count = int(formation[-1].rstrip().split(" ")[-1])
 formation = [

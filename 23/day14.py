@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 def swap(j1, i1, j2, i2, arr):
     tmp = arr[j1][i1]
@@ -77,7 +77,7 @@ def tilt(direction, arr, moving_rocks):
                 break
 
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 lines = [list(line) for line in lines]
 moving_rocks = []
 for j in range(len(lines)):

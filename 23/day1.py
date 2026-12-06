@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 total = 0
 digits = {
@@ -20,7 +20,7 @@ def get_num(num):
             return digits[d]
 
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 for line in lines:
     line = line.strip()
     if len(line) == 0:

@@ -1,4 +1,5 @@
-use aoc_shared::{count_digits, read_input};
+use aoc_shared::count_digits;
+use std::io;
 fn is_correct<const WITH_CONCAT: bool>(line: &(usize, Vec<usize>)) -> bool {
     //println!("{total}: for vec {:?},i is {}, cur is {}", numbers, acc, i);
     fn _is_correct<const WITH_CONCAT: bool>(
@@ -23,7 +24,7 @@ fn is_correct<const WITH_CONCAT: bool>(line: &(usize, Vec<usize>)) -> bool {
 }
 // https://adventofcode.com/2024/day/7
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let lines = input
         .lines()
         .filter_map(|l| match l.trim() {

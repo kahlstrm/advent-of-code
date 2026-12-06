@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 races = []
 times = [int(time) for time in lines[0].removeprefix("Time:").split()]
 distances = [

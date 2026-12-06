@@ -1,6 +1,7 @@
 use std::{collections::HashMap, mem::swap};
 
-use aoc_shared::{count_digits, read_input, split_number};
+use aoc_shared::{count_digits, split_number};
+use std::io;
 
 // ~8ms for 75 blinks
 fn blink_iterative(line: &[usize], count: usize) -> usize {
@@ -35,7 +36,7 @@ fn blink_iterative(line: &[usize], count: usize) -> usize {
 }
 // https://adventofcode.com/2024/day/11
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let line: Vec<_> = input
         .trim()
         .split(' ')

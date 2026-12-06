@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-input = read_input(__file__).splitlines()
+input = sys.stdin.read().splitlines()
 
 
 def is_visible(i: int, j: int):

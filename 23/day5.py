@@ -1,8 +1,8 @@
-from aoc_input import read_input
+import sys
 
 parts = []
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 mappings = {}
 cur_map = ""
 for line in lines:

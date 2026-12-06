@@ -1,7 +1,7 @@
-from aoc_input import read_input
+import sys
 
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 size = len(lines)
 lines = [(line, 1) for line in lines]
 i = 0

@@ -18,7 +18,7 @@ class WorkflowTest(unittest.TestCase):
             ROOT,
             self.repo,
             symlinks=True,
-            ignore=shutil.ignore_patterns(".git", ".env", "target", "__pycache__"),
+            ignore=shutil.ignore_patterns(".git", ".env", "00", "target", "__pycache__"),
         )
 
     def just(self, *args, success=True):
@@ -35,17 +35,18 @@ class WorkflowTest(unittest.TestCase):
 
     def test_runtime_inputs_and_overrides(self):
         # Missing input fails cleanly rather than falling back to embedded data.
-        inp = self.repo / "23/day1.txt"
+        inp = self.repo / "23/inputs/day01.txt"
         inp.unlink(missing_ok=True)
         missing = self.just("run", "23", "1", success=False)
         self.assertIn("Missing puzzle input", missing.stderr)
 
         # Default input file works.
+        inp.parent.mkdir(parents=True, exist_ok=True)
         inp.write_text("sevenine\n")
         self.assertEqual(self.just("run", "23", "1").stdout.splitlines()[-1], "79")
 
-        # --example reads day1.example.txt.
-        example = self.repo / "23/day1.example.txt"
+        # --example reads inputs/day01.example.txt.
+        example = self.repo / "23/inputs/day01.example.txt"
         example.write_text("two1nine\n")
         self.assertEqual(
             self.just("run", "23", "1", "--example").stdout.splitlines()[-1], "29"
@@ -72,19 +73,19 @@ class WorkflowTest(unittest.TestCase):
         self.just("run", "23", "12", success=False)
 
     def test_scaffold_preserves_edits_and_runs(self):
-        for year, source, puzzle, example in [
-            ("22", "12.py", "12.txt", "12.example.txt"),
-            ("23", "day12.py", "day12.txt", "day12.example.txt"),
-            ("24", "src/bin/day12.rs", "src/inputs/day12", "src/inputs/day12.example"),
+        for year, source in [
+            ("22", "12.py"),
+            ("23", "day12.py"),
+            ("24", "src/bin/day12.rs"),
         ]:
             with self.subTest(year=year):
                 self.just("new", year, "12")
                 src = self.repo / year / source
                 edited = src.read_text() + "\n"
                 src.write_text(edited)
-                inp = self.repo / year / puzzle
+                inp = self.repo / year / "inputs/day12.txt"
                 inp.write_text("sample\n")
-                ex = self.repo / year / example
+                ex = self.repo / year / "inputs/day12.example.txt"
                 ex.write_text("example\n")
 
                 # Re-running `just new` preserves existing source and input.
@@ -108,7 +109,7 @@ class WorkflowTest(unittest.TestCase):
         )
 
     def test_legacy_2022_supports_example(self):
-        (self.repo / "22/1.example.txt").write_text("1\n2\n\n3")
+        (self.repo / "22/inputs/day01.example.txt").write_text("1\n2\n\n3")
         self.assertEqual(self.just("run", "22", "1", "--example").stdout, "6\n")
 
     def test_init_new_year(self):
@@ -121,12 +122,21 @@ class WorkflowTest(unittest.TestCase):
         self.just("init", "27", "python")
         self.just("init", "27", "python", success=False)
         self.just("new", "27", "1")
-        (self.repo / "27/day1.txt").write_text("hi\n")
+        (self.repo / "27/inputs/day01.txt").write_text("hi\n")
         self.assertEqual(self.just("run", "27", "1").stdout, "hi\n")
 
         self.just("init", "28", "rust")
         # A freshly initialized year must not break the year's test suite.
         self.just("test", "28")
         self.just("new", "28", "1")
-        (self.repo / "28/src/inputs/day01").write_text("hi\n")
+        (self.repo / "28/inputs/day01.txt").write_text("hi\n")
         self.assertEqual(self.just("run", "28", "1").stdout, "hi\n")
+
+    def test_check_lang_clears_and_verifies(self):
+        stale = self.repo / "00/stale.txt"
+        stale.parent.mkdir()
+        stale.write_text("old\n")
+        result = self.just("check-lang", "python")
+        self.assertIn("OK: python passed", result.stdout)
+        self.assertFalse(stale.exists())
+        self.assertTrue((self.repo / "00/day1.py").is_file())

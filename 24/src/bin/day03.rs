@@ -1,4 +1,4 @@
-use aoc_shared::read_input;
+use std::io;
 
 const MUL_START: &str = "mul(";
 const DO_INSTR: &str = "do()";
@@ -49,7 +49,7 @@ fn parse_mul_instruction(line: &str) -> Option<(i32, usize)> {
 }
 // https://adventofcode.com/2024/day/3
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let mut line = input.as_str();
     let mut acc = 0;
     let mut acc2 = 0;

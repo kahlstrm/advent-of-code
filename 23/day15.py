@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 def hash(string):
     value = 0
@@ -9,7 +9,7 @@ def hash(string):
     return value
 
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 values = [hash(v) for v in lines[0].split(",")]
 boxes: list[list[(str, int)]] = []
 print(sum(values))

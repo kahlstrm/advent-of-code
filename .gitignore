@@ -2,11 +2,6 @@
 .env
 target/
 __pycache__/
-23/input.txt
-/[0-9][0-9]/day*.txt
 /[0-9][0-9]/inputs/*
-!/[0-9][0-9]/inputs/*.example*
-/[0-9][0-9]/src/inputs/day*
-/22/[0-9]*.txt
-!/[0-9][0-9]/*.example.txt
-!/[0-9][0-9]/src/inputs/*.example
+!/[0-9][0-9]/inputs/*.example.txt
+/00/

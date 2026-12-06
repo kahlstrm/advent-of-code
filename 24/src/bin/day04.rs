@@ -1,7 +1,5 @@
-use aoc_shared::{
-    matrixwalkerer::{Direction, MatrixWalker, ALL_DIRECTIONS},
-    read_input_bytes,
-};
+use aoc_shared::matrixwalkerer::{Direction, MatrixWalker, ALL_DIRECTIONS};
+use std::io::{self, Read};
 
 fn find_word(matrix: &[&[u8]], word: &[u8], (i, j): (usize, usize)) -> usize {
     let mut sum = 0;
@@ -92,7 +90,8 @@ fn find_x(matrix: &[&[u8]], cross_word: &[u8], (i, j): (usize, usize)) -> bool {
 }
 // https://adventofcode.com/2024/day/4
 fn main() {
-    let input = read_input_bytes();
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
     let matrix: Vec<_> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)

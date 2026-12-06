@@ -55,8 +55,37 @@ test year="":
     python3 -m unittest discover -s tests
     cargo test --manifest-path shared/rust/Cargo.toml
     for f in [0-9][0-9]/justfile; do
+        [[ "$f" == "00/justfile" ]] && continue
         just -d "${f%/justfile}" -f "$f" test
     done
+
+# Smoke-test a language in gitignored 00/ (clears any previous 00/ first).
+check-lang lang:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    lang="$1"
+    rm -rf 00
+    echo "==> just init 00 $lang"
+    just init 00 "$lang"
+    echo "==> just test 00 (empty year)"
+    just test 00
+    echo "==> just new 00 1"
+    AOC_SESSION="" just new 00 1
+    inp="00/inputs/day01.txt"
+    ex="00/inputs/day01.example.txt"
+    printf 'sample\n' > "$inp"
+    printf 'example\n' > "$ex"
+    echo "==> just run 00 1 (expects template to echo input file)"
+    out=$(just run 00 1)
+    [[ "$out" == "sample" ]] || { printf "FAIL: 'just run 00 1' should echo %s ('sample'), got:\n%s\n" "$inp" "$out" >&2; exit 1; }
+    echo "==> just run 00 1 --example (expects template to echo example file)"
+    out_ex=$(just run 00 1 --example)
+    [[ "$out_ex" == "example" ]] || { printf "FAIL: 'just run 00 1 --example' should echo %s ('example'), got:\n%s\n" "$ex" "$out_ex" >&2; exit 1; }
+    echo "==> just test 00"
+    just test 00
+    echo "==> just bench 00"
+    just bench 00
+    echo "OK: $lang passed (playground kept in 00/)"
 
 # Fetch a puzzle input if missing/empty and AOC_SESSION is set; otherwise ensure file exists.
 _fetch-input year day dest:

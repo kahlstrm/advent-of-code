@@ -1,9 +1,7 @@
 use std::collections::HashSet;
 
-use aoc_shared::{
-    matrixwalkerer::{Direction, MatrixWalker},
-    read_input_bytes,
-};
+use aoc_shared::matrixwalkerer::{Direction, MatrixWalker};
+use std::io::{self, Read};
 #[allow(dead_code)]
 fn debug_print(matrix: &[&[u8]]) {
     for line in matrix {
@@ -15,7 +13,8 @@ fn debug_print(matrix: &[&[u8]]) {
 }
 // https://adventofcode.com/2024/day/10
 fn main() {
-    let input = read_input_bytes();
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
     let matrix: Vec<_> = input
         .trim_ascii()
         .split(|c| *c == b'\n')

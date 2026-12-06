@@ -1,9 +1,9 @@
 import string
 
-from aoc_input import read_input
+import sys
 
 chars = list(string.ascii_letters)
-input = read_input(__file__).splitlines()
+input = sys.stdin.read().splitlines()
 
 
 def find_same(a: str, b: str):

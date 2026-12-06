@@ -1,4 +1,4 @@
-from aoc_input import read_input
+import sys
 
 import sys
 
@@ -73,7 +73,7 @@ def traverse(j, i, arr, coming_from, seen: set):
             traverse(j, i + 1, arr, "L", seen)
 
 
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 lines = [list(line) for line in lines]
 max_visited = -1
 for i in range(len(lines[0])):

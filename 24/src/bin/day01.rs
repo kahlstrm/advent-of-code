@@ -1,8 +1,8 @@
-use aoc_shared::read_input;
+use std::io;
 
 // https://adventofcode.com/2024/day/1
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let (mut left, mut right): (Vec<_>, Vec<_>) = input
         .lines()
         .filter_map(|l| match l.trim() {

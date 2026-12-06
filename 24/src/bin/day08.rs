@@ -1,4 +1,4 @@
-use aoc_shared::read_input_bytes;
+use std::io::{self, Read};
 use std::{
     collections::{HashMap, HashSet},
     iter,
@@ -37,7 +37,8 @@ fn create_anti_node_iters<'a>(
 }
 // https://adventofcode.com/2023/day/8
 fn main() {
-    let input = read_input_bytes();
+    let mut input = Vec::new();
+    io::stdin().read_to_end(&mut input).unwrap();
     let lines: Vec<_> = input
         .split(|c| *c == b'\n')
         .filter(|l| l.len() != 0)

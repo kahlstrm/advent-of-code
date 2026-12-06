@@ -1,4 +1,4 @@
-use aoc_shared::read_input;
+use std::io;
 use std::collections::{HashMap, HashSet};
 fn is_correct(update: &[usize], rules: &HashMap<usize, HashSet<usize>>) -> bool {
     let mut stuff = HashSet::new();
@@ -44,7 +44,7 @@ fn fix_order(update: &[usize], inverted_rules: &HashMap<usize, HashSet<usize>>) 
 
 // https://adventofcode.com/2024/day/5
 fn main() {
-    let input = read_input();
+    let input = io::read_to_string(io::stdin()).unwrap();
     let (rules, updates) = input
         .split_once("\n\n")
         .map(|(r, u)| {

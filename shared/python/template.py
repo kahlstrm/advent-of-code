@@ -1,8 +1,8 @@
-from aoc_input import read_input
+import sys
 
 
 def main():
-    data = read_input(__file__)
+    data = sys.stdin.read()
     print(data, end="")
 
 

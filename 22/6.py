@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-input = read_input(__file__)
+input = sys.stdin.read()
 
 
 def alldifferent(arr: list[str]):

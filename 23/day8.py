@@ -1,9 +1,9 @@
-from aoc_input import read_input
+import sys
 
 from math import lcm
 
 total = 0
-lines = read_input(__file__).splitlines()
+lines = sys.stdin.read().splitlines()
 size = len(lines)
 walk_order = [0 if c == "L" else 1 for c in lines[0]]
 walk_order_len = len(walk_order)

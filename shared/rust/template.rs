@@ -1,6 +1,8 @@
-use aoc_shared::read_input;
+use std::io::{self, Read};
 
-fn main() {
-    let input = read_input();
+fn main() -> io::Result<()> {
+    let mut input = String::new();
+    io::stdin().read_to_string(&mut input)?;
     print!("{input}");
+    Ok(())
 }

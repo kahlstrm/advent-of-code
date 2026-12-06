@@ -1,6 +1,6 @@
-from aoc_input import read_input
+import sys
 
-input = read_input(__file__).splitlines(keepends=True)
+input = sys.stdin.read().splitlines(keepends=True)
 
 points = {"X": 1, "Y": 2, "Z": 3}
 signs = {"A": "X", "B": "Y", "C": "Z"}
